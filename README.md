@@ -1,6 +1,6 @@
 # sqlalchemy‑fastapi‑pydentic‑pytest
 
-Изучительный пет‑проект для интеграции FastAPI, SQLAlchemy, Pydantic и Pytest.
+пет‑проект для интеграции FastAPI, SQLAlchemy, Pydantic и Pytest.
 
 ---
 
