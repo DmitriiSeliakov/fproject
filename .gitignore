@@ -21,4 +21,4 @@ hint.py
 
 #env
 *.env
-db.py
+example.db
