@@ -1,7 +1,10 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, status, Depends
 from fastapi.middleware.cors import CORSMiddleware
-from . import pydentic
+from . import pydentic, JWT
+from datetime import datetime, timedelta
+from pydantic import EmailStr
 from server.database import db
+
 import asyncio
 
 api = FastAPI()
@@ -14,6 +17,10 @@ api.add_middleware(
     allow_headers=["*"],  # Разрешить любые заголовки
 )
 
+@api.get("/protected")
+async def protected(current_user: str = Depends(JWT.current_user)):
+    return {"msg": f"Hello, {current_user}"}
+
 @api.get("/", response_model=pydentic.IdofPersons)
 async def get_all_rows():
     for row in await db.get_all_rows():
@@ -21,8 +28,8 @@ async def get_all_rows():
             return row
         else:
             raise HTTPException(status_code=404, detail="The user isn't found")
-@api.get("/get_user/{id}", response_model=pydentic.IdofPersons)
-async def get_user(id:int):
+@api.get("/get_user_by_id/{id}", response_model=pydentic.IdofPersons)
+async def get_user(id: int, current_user: str = Depends(JWT.current_user)):
     user = await db.GetUser(id)
     if user:
         return user
@@ -64,3 +71,14 @@ async def update_user(id: int, updated_row: pydentic.UserUpdate):
     else:
         pass
     return user
+@api.post("/login")
+async def login_user(row: pydentic.UserLogin):
+    user = await db.LoginUser(row)
+    if not user:
+        raise HTTPException(status_code=401, detail="The user isn't found")
+
+    token = await JWT.create_access_token(
+        {"sub": user.email},
+        timedelta(minutes=JWT.ACCESS_TOKEN_EXPIRE_MINUTES)
+    )
+    return {"access_token": token, "token_type": "bearer"}

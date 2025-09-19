@@ -35,3 +35,6 @@ class UserUpdate(BaseModel):
     @validator('password')
     def password_validator(cls, password):
         return check_password_complexity(cls, password)
+class UserLogin(BaseModel):
+    email:EmailStr = Field(..., min_length=6, max_length=254, description="user's email")
+    password:str = Field(..., description="Password")

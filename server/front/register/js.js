@@ -59,7 +59,7 @@ function showError(messages) {
         container.style.height = "auto";
         const form = document.getElementById('registerForm');
         form.insertAdjacentElement('afterend', errorElem);
-    }
+    };
     errorElem.innerHTML = '';
     messages.forEach(msg => {
         const li = document.createElement('li');
