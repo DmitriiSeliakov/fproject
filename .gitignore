@@ -20,5 +20,5 @@ Thumbs.db
 hint.py
 
 #env
-*.env
-example.db
+#*.env
+*.db
