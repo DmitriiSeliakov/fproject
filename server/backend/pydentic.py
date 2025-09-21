@@ -23,8 +23,6 @@ class UsersInfo(BaseModel):
     @validator('password')
     def password_validator(cls, password):
         return check_password_complexity(cls, password)
-class IdofPersons(UsersInfo):
-    id:int = Field(..., description="Unique identifier of the user")
 class CreateUser(UsersInfo):
     pass
 class UserUpdate(BaseModel):
