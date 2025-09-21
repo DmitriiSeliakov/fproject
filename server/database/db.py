@@ -44,9 +44,9 @@ async def CreateUser(user_info):
         session.add(new_user)
         await session.commit()
         await session.refresh(new_user)
-async def GetUser(id):
+async def GetUserbyEmail(email):
     async with AsyncSessionLocal() as session:
-        result = await session.execute(select(User).where(User.id==id))
+        result = await session.execute(select(User).where(User.email==email))
         user = result.scalar_one_or_none()
         return user
 async def get_all_rows():
@@ -87,8 +87,3 @@ async def refresh_token(encoded_jwt, email):
             await session.commit()
 async def main():
     await init_db()
-    #await CreateUser()
-    # await get_all_rows()
-    # await UpdateUser(1)
-    # await GetUser(1)
-    # await DeleteUser(1)

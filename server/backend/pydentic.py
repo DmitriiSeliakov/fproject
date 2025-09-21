@@ -38,3 +38,5 @@ class UserUpdate(BaseModel):
 class UserLogin(BaseModel):
     email:EmailStr = Field(..., min_length=6, max_length=254, description="user's email")
     password:str = Field(..., description="Password")
+class UserLogout(BaseModel):
+    email:EmailStr = Field(..., min_length=6, max_length=254, description="user's email")
