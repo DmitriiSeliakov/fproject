@@ -2,7 +2,7 @@ from fastapi import FastAPI, HTTPException, status, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.security import OAuth2PasswordRequestForm
-from . import pydentic, JWT
+from . import pydentic, JWT, password
 from datetime import datetime, timedelta
 from pydantic import EmailStr
 from server.database import db
@@ -37,25 +37,25 @@ async def get_all_rows(current_user: str = Depends(JWT.current_user)):
         else:
             raise HTTPException(status_code=404, detail="The user isn't found")
 @api.get("/get_user_by_email/{email}", response_model=pydentic.CreateUser)
-async def GetUserbyEmail(email:str, current_user: str = Depends(JWT.current_user)):
+async def get_user_by_email(email:str, current_user: str = Depends(JWT.current_user)):
     user = await db.get_user_by_email(email)
     if user:
         return user
     else:
         raise HTTPException(status_code=404, detail="The user isn't found")
-@api.post("/user_create", response_model=pydentic.CreateUser)
+@api.post("/user_create", response_model=pydentic.UsersInfo)
 async def create_user(row:pydentic.CreateUser):
     new_row = pydentic.CreateUser(email=row.email, description=row.description, activated = row.activated, password = row.password)
     await db.create_user(new_row)
     return new_row
-@api.delete("/user_delete/{email}", response_model=pydentic.CreateUser)
+@api.delete("/user_delete/{email}", response_model=pydentic.UsersInfo)
 async def delete_user(email:str,current_user: str = Depends(JWT.current_user)):
     user = await db.get_user_by_email(email)
     if not user:
         raise HTTPException(status_code=404, detail="The user isn't found")
     await db.delete_user(email)
     return user
-@api.put("/user_update/{email}", response_model=pydentic.CreateUser)
+@api.put("/user_update/{email}", response_model=pydentic.UsersInfo)
 async def update_user(email:str, updated_row: pydentic.UserUpdate, current_user: str = Depends(JWT.current_user)):
     user = await db.get_user_by_email(email)
     if not user:
@@ -90,3 +90,14 @@ async def login_user(form_data: OAuth2PasswordRequestForm = Depends()):
         timedelta(minutes=JWT.ACCESS_TOKEN_EXPIRE_MINUTES)
     )
     return {"access_token": access_token, "token_type": "bearer"}
+@api.post("/reset", response_model=pydentic.UsersInfo)
+async def reset_user(row:pydentic.UserReset):
+    user = await db.get_user_by_email(row.email)
+    if not user:
+        raise HTTPException(status_code=401, detail="The user isn't found")
+    new_password = password.generate_password()
+    new_row = pydentic.UserReset(email=row.email, new_password=new_password)
+    password.send_password(new_row)
+    user = await db.reset_user(new_row)
+    return user
+

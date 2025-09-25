@@ -36,5 +36,9 @@ class UserUpdate(BaseModel):
 class UserLogin(BaseModel):
     email:EmailStr = Field(..., min_length=6, max_length=254, description="user's email")
     password:str = Field(..., description="Password")
-class UserLogout(BaseModel):
+class UserReset(BaseModel):
     email:EmailStr = Field(..., min_length=6, max_length=254, description="user's email")
+    new_password:constr(min_length=8) = Field(None,description="New_password")
+    @validator('new_password')
+    def password_validator(cls, new_password):
+        return check_password_complexity(cls, new_password)
