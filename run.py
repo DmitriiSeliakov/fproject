@@ -1,5 +1,5 @@
 import uvicorn
-from server.backend import endpoints # импортируем FastAPI экземпляр из файла app.py
+from server.backend import endpoints# импортируем FastAPI экземпляр из файла app.py
 import asyncio
 from server.database import db
 if __name__ == "__main__":
