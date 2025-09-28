@@ -109,8 +109,8 @@ pytest
 	•	Миграции через Alembic
 	•	Обработка ошибок
 	•	Логирование
-	•	PostgreSQL + Pgpool-II для продакшена
-	•	Разделение схем Pydantic на вход/выход
+	•	PostgreSQL + Pgpool-II для продакшена 	✅
+	•	Разделение схем Pydantic на вход/выход 	✅
 	•	Тестирование edge-cases
 ```
 ⸻
