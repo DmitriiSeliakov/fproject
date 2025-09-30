@@ -51,7 +51,8 @@ async def create_user(row:pydentic.CreateUser):
         await db.create_user(new_row)
     except:
         raise HTTPException(status_code=409, detail="User with this email already exists")
-    return new_row
+    user = await db.get_user_by_email(row.email)
+    return user
 @api.delete("/user_delete/{email}", response_model=pydentic.UserOut)
 async def delete_user(email:str,current_user: str = Depends(JWT.current_user)):
     user = await db.get_user_by_email(email)
