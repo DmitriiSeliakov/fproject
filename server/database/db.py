@@ -72,9 +72,9 @@ async def get_all_rows():
         result = await session.execute(select(User))
         users = result.scalars().all()
         return users
-async def update_user(user_info, perm_info):
+async def update_user(email,user_info, perm_info):
     async with AsyncSessionLocal() as session:
-        result = await session.execute(select(User).options(selectinload(User.permissions)).where(User.email==user_info.email))
+        result = await session.execute(select(User).options(selectinload(User.permissions)).where(User.email==email))
         user = result.scalar_one_or_none()
         if user:
             user.email = user_info.email

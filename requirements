@@ -9,3 +9,4 @@ python-jose[cryptography] == 3.5.0
 alembic == 1.16.5
 pytest == 8.4.1
 slowapi == 0.1.9
+pytest-asyncio == 1.2.0
