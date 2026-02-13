@@ -63,6 +63,7 @@ make migrate_head
 6.	Запустить приложение:
 ```
 python run.py или вне окружения сразу прописать make run
+Открыть страничку через microsoft live server
 ```
 
 7.	Документация OpenAPI будет доступна по адресу:
